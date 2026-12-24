@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 334" overflow="visible" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <g class="ck-dust" stroke="#f0a832" stroke-width="9" opacity="0"><path d="M58 206H2" /><path d="M66 252H-22" /><path d="M76 298H14" /></g>
+  <g class="ck-cart">
+    <g stroke="#fff" fill="#fff">
+      <path d="M27 57H74L110 222C84 232 84 263 112 263H300" stroke-width="54" fill="none" />
+      <path d="M92 96L344 106 322 210 114 224Z" stroke-width="38" />
+      <circle cx="130" cy="292" r="42" stroke="none" /><circle cx="274" cy="292" r="42" stroke="none" />
+    </g>
+    <path d="M112 222C84 232 84 263 112 263H300" stroke="#4b2004" stroke-width="28" /><path d="M112 222C84 232 84 263 112 263H300" stroke="#6e3e21" stroke-width="13" />
+    <path d="M72 57L108 206" stroke="#4b2004" stroke-width="29" />
+    <path d="M92 96L344 106 322 210 114 224Z" fill="#cd7228" stroke="#4b2004" stroke-width="11" />
+    <path d="M112 116L324 123 308 193 126 204Z" fill="#b2601f" stroke="#4b2004" stroke-width="6" />
+    <path d="M72 57L107 204" stroke="#cd7228" stroke-width="13" />
+    <path d="M27 57H72" stroke="#4b2004" stroke-width="30" /><path d="M27 57H72" stroke="#6e3e21" stroke-width="14" />
+    <g class="ck-wheel" style="transform-origin:130px 292px"><circle cx="130" cy="292" r="26" fill="#6e3e21" stroke="#4b2004" stroke-width="9" /><path d="M130 275v34M115 283.5l30 17M145 283.5l-30 17" stroke="#4b2004" stroke-width="5" /><circle cx="130" cy="292" r="9.5" fill="#ffe7c9" /></g>
+    <g class="ck-wheel" style="transform-origin:274px 292px"><circle cx="274" cy="292" r="26" fill="#6e3e21" stroke="#4b2004" stroke-width="9" /><path d="M274 275v34M259 283.5l30 17M289 283.5l-30 17" stroke="#4b2004" stroke-width="5" /><circle cx="274" cy="292" r="9.5" fill="#ffe7c9" /></g>
+    <g class="ck-burst" stroke="#f0a832" stroke-width="10" opacity="0"><path d="M118 34L88 6M218 -2V-44M318 34L348 6M110 104H70M326 104H368" /></g>
+    <g class="ck-chip" style="transform-origin:218px 111px">
+      <g transform="rotate(-5 218 111)">
+        <path d="M165 40V24M191.5 40V24M218 40V24M244.5 40V24M271 40V24M165 182v16M191.5 182v16M218 182v16M244.5 182v16M271 182v16M147 58h-16M147 84.5h-16M147 111h-16M147 137.5h-16M147 164h-16M289 58h16M289 84.5h16M289 111h16M289 137.5h16M289 164h16" stroke="#fff" stroke-width="36" /><rect x="145" y="38" width="146" height="146" rx="13" fill="#fff" stroke="#fff" stroke-width="32" />
+        <path d="M165 40V24M191.5 40V24M218 40V24M244.5 40V24M271 40V24M165 182v16M191.5 182v16M218 182v16M244.5 182v16M271 182v16M147 58h-16M147 84.5h-16M147 111h-16M147 137.5h-16M147 164h-16M289 58h16M289 84.5h16M289 111h16M289 137.5h16M289 164h16" stroke="#4b2004" stroke-width="17" />
+        <path class="ck-pins" d="M165 40V25M191.5 40V25M218 40V25M244.5 40V25M271 40V25M165 182v15M191.5 182v15M218 182v15M244.5 182v15M271 182v15M147 58h-15M147 84.5h-15M147 111h-15M147 137.5h-15M147 164h-15M289 58h15M289 84.5h15M289 111h15M289 137.5h15M289 164h15" stroke="#f0a832" stroke-width="8" />
+        <rect x="145" y="38" width="146" height="146" rx="13" fill="#288147" stroke="#4b2004" stroke-width="9" />
+        <path d="M157 172V56q0-7 7-7h114" stroke="#4aa873" stroke-width="6" />
+        <g class="ck-open"><circle cx="187" cy="100" r="15.5" fill="#4b2004" /><circle cx="249" cy="100" r="15.5" fill="#4b2004" /><circle cx="182" cy="94" r="5.5" fill="#fff" /><circle cx="244" cy="94" r="5.5" fill="#fff" /></g>
+        <path class="ck-happy" d="M173 106q14-20 28 0M235 106q14-20 28 0" stroke="#4b2004" stroke-width="9" opacity="0" />
+        <circle cx="170" cy="126" r="6.5" fill="#f0a832" /><circle cx="266" cy="126" r="6.5" fill="#f0a832" />
+        <path d="M198 130q20 21 40 0" stroke="#4b2004" stroke-width="8" />
+      </g>
+    </g>
+  </g>
+</svg>

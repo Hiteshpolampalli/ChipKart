@@ -1,0 +1,223 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/archivo/wdth.css';
+
+@custom-variant dark (&:where([data-theme='espresso'], [data-theme='espresso'] *));
+
+:root {
+  --paper: #f5f0e8;
+  --card: #ffffff;
+  --well: #faf7f2;
+  --beige: #e8dcc8;
+  --brown: #49372b;
+  --on-brown: #ffffff;
+  --brown-hover: #5b4637;
+  --soft: #a68b72;
+  --ink: #302820;
+  --muted: #6e5c4e;
+  --line: #e7ddcd;
+  --line-strong: #d3c3ab;
+  --side: #49372b;
+  --side-ink: #e8dcc8;
+  --side-active: #5e4838;
+  --ok: #4c6a45;
+  --ok-bg: #e9efe3;
+  --warn: #86590f;
+  --warn-bg: #f7ebd0;
+  --bad: #963f2d;
+  --bad-bg: #f7e4dd;
+  --c1: #49372b;
+  --c2: #a68b72;
+  --c3: #dccbb1;
+  --c4: #7b6250;
+  --c5: #c3ab8f;
+  --shadow: 0 1px 2px rgb(73 55 43 / 0.05), 0 6px 18px -12px rgb(73 55 43 / 0.18);
+  color-scheme: light;
+}
+[data-theme='espresso'] {
+  --paper: #1d1612;
+  --card: #281f19;
+  --well: #221a15;
+  --beige: #41342a;
+  --brown: #e8dcc8;
+  --on-brown: #302820;
+  --brown-hover: #f5f0e8;
+  --soft: #b59a80;
+  --ink: #f3ebdf;
+  --muted: #c0ad9a;
+  --line: #3b2f27;
+  --line-strong: #56463a;
+  --side: #15100d;
+  --side-ink: #dccfbb;
+  --side-active: #33281f;
+  --ok: #a3c497;
+  --ok-bg: #2b3626;
+  --warn: #e2b767;
+  --warn-bg: #3d301a;
+  --bad: #e8a08d;
+  --bad-bg: #43271f;
+  --c1: #e8dcc8;
+  --c2: #a68b72;
+  --c3: #5d4b3e;
+  --c4: #c9b397;
+  --c5: #7b6250;
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.3);
+  color-scheme: dark;
+}
+
+@theme inline {
+  --font-sans: 'Archivo Variable', 'Archivo', system-ui, sans-serif;
+  --color-paper: var(--paper);
+  --color-card: var(--card);
+  --color-well: var(--well);
+  --color-beige: var(--beige);
+  --color-brown: var(--brown);
+  --color-on-brown: var(--on-brown);
+  --color-brown-hover: var(--brown-hover);
+  --color-soft: var(--soft);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-side: var(--side);
+  --color-side-ink: var(--side-ink);
+  --color-side-active: var(--side-active);
+  --color-ok: var(--ok);
+  --color-ok-bg: var(--ok-bg);
+  --color-warn: var(--warn);
+  --color-warn-bg: var(--warn-bg);
+  --color-bad: var(--bad);
+  --color-bad-bg: var(--bad-bg);
+  --shadow-card: var(--shadow);
+}
+
+@layer base {
+  html { font-family: var(--font-sans); -webkit-text-size-adjust: 100%; }
+  body { @apply bg-paper text-ink text-sm; font-feature-settings: 'tnum', 'lnum'; text-rendering: optimizeLegibility; }
+  *, ::before, ::after { border-color: var(--line); }
+  h1, h2, h3, h4 { font-stretch: 110%; @apply font-semibold; text-wrap: balance; }
+  p { text-wrap: pretty; }
+  button, a, input, select, textarea, summary { outline-color: var(--soft); }
+  :focus-visible { outline: 2px solid var(--soft); outline-offset: 2px; }
+  button:not(:disabled), [role='button'], summary, select { cursor: pointer; }
+  ::selection { background: var(--beige); color: var(--ink); }
+  ::placeholder { color: color-mix(in srgb, var(--muted) 78%, transparent); }
+  /* One-column grids may shrink below their content, so long labels never push a phone layout sideways. */
+  .grid { grid-template-columns: minmax(0, 1fr); }
+  dialog { @apply m-auto; }
+  dialog::backdrop { background: rgb(38 28 21 / 0.5); }
+  dialog[open] { animation: pop 0.18s ease-out; }
+  dialog[open]::backdrop { animation: fade 0.18s ease-out; }
+  dialog.drawer[open] { animation: slide 0.22s cubic-bezier(0.2, 0.8, 0.3, 1); }
+  input[type='checkbox'], input[type='radio'] { accent-color: var(--brown); }
+}
+@utility wide { font-stretch: 112%; }
+@utility field {
+  @apply w-full rounded-lg border border-line-strong bg-card px-3 py-2 text-sm text-ink transition-colors hover:border-soft focus:border-brown focus:outline-none focus:ring-2 focus:ring-beige disabled:cursor-not-allowed disabled:bg-well disabled:text-muted;
+}
+@utility scroll-slim { scrollbar-width: thin; scrollbar-color: var(--line-strong) transparent; }
+
+@keyframes pop { from { opacity: 0; transform: translateY(8px) scale(0.985); } }
+@keyframes fade { from { opacity: 0; } }
+@keyframes slide { from { opacity: 0.4; transform: translateX(28px); } }
+@keyframes shimmer { 50% { opacity: 0.45; } }
+
+[data-density='compact'] table td { padding-top: 0.4rem; padding-bottom: 0.4rem; }
+[data-density='compact'] table th { padding-top: 0.4rem; padding-bottom: 0.4rem; }
+[data-density='compact'] main { font-size: 13px; }
+
+/* --- ChipKart logo and name (components/Brand.jsx). [data-run]: the one-off ride. [data-near]: while the pointer stays close. */
+.ck { --hi: #b45a12; }
+.ck[data-dark] { --hi: #f8c063; }
+.ck svg { display: block; overflow: visible; rotate: -6deg; }
+.ck i { display: inline-block; font-style: normal; font-weight: calc(600 + 260 * var(--k, 0)); font-stretch: calc(112% + 13% * var(--k, 0)); transform: translateY(calc(var(--k, 0) * -0.2em)); color: color-mix(in srgb, var(--hi) calc(var(--k, 0) * 100%), currentcolor); transition: transform 0.16s ease-out, font-weight 0.16s ease-out, font-stretch 0.16s ease-out, color 0.16s ease-out; }
+.ck[data-run] i { animation: ck-letter 0.62s calc(0.12s + var(--i) * 0.045s) cubic-bezier(0.3, 0.7, 0.4, 1) both; }
+.ck-title b { font-weight: inherit; white-space: nowrap; }
+.ck-title i { transform: translateY(calc(var(--k, 0) * -0.12em)); }
+.ck-title[data-run] i { animation-name: ck-letter-title; animation-delay: calc(var(--i) * 0.028s); }
+.ck-title[data-held] { white-space: nowrap; }
+.ck-title[data-held] b[data-last]::after { content: '\A'; white-space: pre; }
+@keyframes ck-letter-title { 40% { translate: 0 -0.2em; rotate: -6deg; color: var(--hi); } 72% { translate: 0 0.03em; rotate: 2deg; } }
+.ck[data-run] .ck-cart { animation: ck-ride 1.25s cubic-bezier(0.45, 0, 0.3, 1) both; transform-box: view-box; transform-origin: 130px 318px; }
+.ck[data-run] .ck-chip { animation: ck-flip 1.05s 0.14s both; }
+.ck[data-run] .ck-burst { animation: ck-burst 0.42s 0.86s ease-out both; transform-box: view-box; transform-origin: 218px 110px; }
+.ck[data-run] .ck-wheel { animation: ck-roll 1.25s cubic-bezier(0.45, 0, 0.3, 1) both; }
+.ck[data-near]:not([data-run]) .ck-wheel { animation: ck-turn 0.8s linear infinite; }
+.ck[data-near]:not([data-run]) .ck-chip { animation: ck-bob 0.8s ease-in-out infinite; }
+.ck[data-near] .ck-dust, .ck[data-run] .ck-dust { opacity: 1; }
+.ck[data-near] .ck-dust path, .ck[data-run] .ck-dust path { animation: ck-dust 0.6s linear infinite; }
+.ck-dust path { stroke-dasharray: 34 90; }
+.ck-dust path:nth-child(2) { animation-delay: -0.22s !important; }
+.ck-dust path:nth-child(3) { animation-delay: -0.41s !important; }
+.ck[data-near] .ck-open, .ck[data-run] .ck-open { opacity: 0; }
+.ck[data-near] .ck-happy, .ck[data-run] .ck-happy { opacity: 1; }
+@keyframes ck-letter { 40% { translate: 0 -0.34em; rotate: -7deg; color: var(--hi); } 72% { translate: 0 0.05em; rotate: 2deg; } }
+@keyframes ck-ride { 14% { transform: translateX(-16px) rotate(2deg); } 40% { transform: translateX(34px) rotate(-17deg); } 62% { transform: translateX(20px) rotate(3deg); } 76% { transform: translateX(8px) rotate(-2deg); } }
+@keyframes ck-flip { 0% { transform: none; } 12% { transform: translateY(12px) scale(1.08, 0.88); } 42% { transform: translateY(calc(var(--jump, 118) * -1px)) rotate(190deg) scale(0.96, 1.05); } 70% { transform: translateY(8px) rotate(360deg) scale(1.12, 0.86); } 84% { transform: translateY(-9px) rotate(360deg) scale(0.97, 1.04); } 100% { transform: rotate(360deg); } }
+@keyframes ck-burst { 0% { opacity: 1; transform: scale(0.72); } 100% { opacity: 0; transform: scale(1.22); } }
+@keyframes ck-roll { 14% { transform: rotate(-70deg); } 100% { transform: rotate(1080deg); } }
+@keyframes ck-turn { to { transform: rotate(360deg); } }
+@keyframes ck-bob { 50% { transform: translateY(-9px) rotate(2deg); } }
+@keyframes ck-dust { from { stroke-dashoffset: 34; } to { stroke-dashoffset: -90; } }
+
+/* --- Section stickers (components/Stickers.jsx) and the two-colour icons beside card headings. */
+.stk { rotate: -4deg; transition: rotate 0.25s ease-out, scale 0.25s ease-out; filter: drop-shadow(0 1.5px 1.5px rgb(48 40 32 / 0.22)); }
+.sticker-host:hover .stk { rotate: 3deg; scale: 1.07; }
+.cut * { stroke: #fff; stroke-width: 9px; }
+.cut :not([fill='none']) { fill: #fff; }
+.cut .rod { stroke-width: var(--w); }
+.s-needle { animation: s-needle 1.3s 0.2s ease-out both; }
+.s-lid { animation: s-lid 0.9s 0.25s ease-out both; }
+.s-draw { stroke-dasharray: 1; animation: s-draw 0.36s 0.25s ease-out both; }
+.s-stamp { animation: s-stamp 0.55s 0.3s cubic-bezier(0.3, 1.5, 0.5, 1) both; }
+.s-left { animation: s-left 0.9s 0.25s ease-in-out both; }
+.s-right { animation: s-right 0.9s 0.25s ease-in-out both; }
+.s-pop { animation: s-pop 0.5s 0.55s cubic-bezier(0.3, 1.6, 0.5, 1) both; }
+.s-awning { animation: s-awning 0.8s 0.2s ease-out both; }
+.s-drawer { animation: s-drawer 1s 0.3s ease-in-out both; }
+.s-iron { animation: s-iron 1s 0.2s ease-in-out both; }
+.s-spark { animation: s-spark 1s 0.3s ease-out both; }
+.s-hop { animation: s-hop 0.8s 0.25s ease-out both; transform-origin: 32px 58px; }
+.s-swing { animation: s-swing 1.5s 0.15s ease-in-out both; }
+.s-print { animation: s-print 0.7s 0.2s steps(6, end) both; }
+.s-bar { animation: s-bar 0.5s 0.18s cubic-bezier(0.3, 1.4, 0.5, 1) both; }
+.s-ring { animation: s-ring 1.3s 0.2s ease-in-out both; }
+.s-wave { animation: s-wave 1.3s 0.2s ease-in-out both; }
+.s-hand { animation: s-turn 1.1s 0.2s ease-in-out both; }
+.s-star { animation: s-star 0.9s 0.2s cubic-bezier(0.3, 1.3, 0.5, 1) both; }
+.s-gear { animation: s-gear 1.4s 0.15s ease-in-out both; }
+.s-drive { animation: s-drive 1s 0.1s cubic-bezier(0.2, 0.8, 0.3, 1.1) both; }
+.s-wheel { animation: s-turn 1s 0.1s cubic-bezier(0.2, 0.8, 0.3, 1) both; }
+.s-lens { animation: s-lens 0.7s 0.2s ease-in-out both; }
+@keyframes s-needle { from { transform: rotate(-108deg); } 55% { transform: rotate(22deg); } 78% { transform: rotate(-8deg); } }
+@keyframes s-lid { 35% { transform: translateY(-5px) rotate(-13deg); } 75% { transform: translateY(1px); } }
+@keyframes s-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes s-stamp { from { opacity: 0; transform: scale(1.9) rotate(-24deg); } }
+@keyframes s-left { 30%, 62% { transform: translateX(3.5px); } 46%, 78% { transform: translateX(-2.5px); } }
+@keyframes s-right { 30%, 62% { transform: translateX(-2.5px); } 46%, 78% { transform: translateX(3px); } }
+@keyframes s-pop { from { opacity: 0; transform: scale(0.2); } }
+@keyframes s-awning { from { transform: scaleY(0.25); } 55% { transform: scaleY(1.12); } 78% { transform: scaleY(0.96); } }
+@keyframes s-drawer { 40%, 65% { transform: translate(5px, 1.5px) scale(1.18); } }
+@keyframes s-iron { 22%, 60% { transform: translate(3.5px, -4px) rotate(5deg); } 40%, 80% { transform: none; } }
+@keyframes s-spark { 0%, 22%, 60% { opacity: 0; transform: scale(0.2); } 44%, 86% { opacity: 1; transform: scale(1.25) rotate(20deg); } }
+@keyframes s-hop { 18% { transform: scale(1.06, 0.9); } 45% { transform: translateY(-6px) scale(0.97, 1.04); } 72% { transform: scale(1.05, 0.94); } }
+@keyframes s-swing { 0%, 100% { transform: none; } 20% { transform: rotate(13deg); } 45% { transform: rotate(-10deg); } 68% { transform: rotate(6deg); } 86% { transform: rotate(-3deg); } }
+@keyframes s-print { from { transform: scaleY(0.12); } }
+@keyframes s-bar { from { transform: scaleY(0.08); } }
+@keyframes s-ring { 0%, 100% { transform: none; } 15% { transform: rotate(16deg); } 32% { transform: rotate(-14deg); } 50% { transform: rotate(10deg); } 68% { transform: rotate(-7deg); } 85% { transform: rotate(3deg); } }
+@keyframes s-wave { 0% { opacity: 0; } 25%, 65% { opacity: 1; } 45% { opacity: 0.25; } }
+@keyframes s-turn { from { transform: rotate(-360deg); } }
+@keyframes s-star { from { transform: scale(0.3) rotate(-144deg); } }
+@keyframes s-gear { from { transform: rotate(-135deg); } }
+@keyframes s-drive { from { opacity: 0; transform: translateX(-26px); } }
+@keyframes s-lens { 45% { transform: scale(0.45); } }
+
+.duo { color: var(--brown); transition: scale 0.2s ease-out, rotate 0.2s ease-out; }
+.duo [opacity='0.2'] { fill: #f0a832; opacity: 0.78; }
+.duo-host:hover .duo { scale: 1.14; rotate: -7deg; }
+.pulse { position: relative; }
+.pulse::after { content: ''; position: absolute; inset: 0; border-radius: inherit; background: inherit; animation: pulse 2s ease-out infinite; }
+@keyframes pulse { from { opacity: 0.65; } 70%, to { opacity: 0; scale: 2.6; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { animation-duration: 0.01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
